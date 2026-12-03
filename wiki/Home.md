@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/header-logos.svg" alt="SND · Microsoft · SharePoint · OneDrive · Exchange Online" width="700">
+  <img src="images/header-banner-v2.svg" alt="SND · Microsoft · SharePoint · OneDrive · Exchange Online" width="700">
 </p>
 
 # Microsoft 365 Usage Report: Wiki
