@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/header-banner-v2.svg" alt="SND · Microsoft · SharePoint · OneDrive · Exchange Online" width="700">
+</p>
+
 # Microsoft 365 Usage Report: Wiki
 
 Bem-vindo! Esta wiki ensina, **do zero e sem precisar saber programar**, como usar o script `Get-SharePointReport.ps1` para extrair do seu Microsoft 365 as informações de **SharePoint**, **OneDrive** e **Exchange Online** e gerar um relatório HTML pronto para apresentar.
