@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-mail ao cliente – copiar para o Outlook</title>
+<style>
+  body{margin:0;background:#eef2f7;font-family:"Segoe UI",system-ui,sans-serif;color:#0f172a}
+  .bar{background:#1d4ed8;color:#fff;padding:14px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+  .bar b{font-size:15px;margin-right:auto}
+  button{border:0;border-radius:8px;padding:9px 16px;font:600 13px "Segoe UI",sans-serif;cursor:pointer;background:#fff;color:#1d4ed8}
+  button:hover{background:#dbeafe}
+  main{max-width:860px;margin:22px auto;padding:0 16px 40px}
+  .hint{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px;line-height:1.5}
+  .lbl{font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px}
+  .subject{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .subject button{background:#1d4ed8;color:#fff;white-space:nowrap}
+  #email{background:#ffffff;color:#000000;border:1px solid #cbd5e1;border-radius:10px;padding:24px 30px}
+  #toast{position:fixed;right:20px;bottom:20px;background:#166534;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.25s}
+  #toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>E-mail ao cliente</b>
+  <button onclick="copyBody()">Copiar corpo do e-mail</button>
+</div>
+<main>
+  <div class="hint"><b>Como usar:</b> (1) clique em <i>Copiar assunto</i> e cole no campo Assunto do Outlook; (2) clique em <i>Copiar corpo do e-mail</i> e cole (Ctrl+V) no corpo da mensagem. A formatação (negrito, marcadores e links) é mantida. Antes de enviar, troque <b>[Nome]</b> e <b>[Empresa]</b>.</div>
+
+  <div class="lbl">Assunto</div>
+  <div class="subject"><span id="subject">Levantamento do Microsoft 365 (SharePoint, OneDrive e Exchange) para dimensionar a migração</span><button onclick="copyText(document.getElementById('subject').innerText,'Assunto copiado')">Copiar assunto</button></div>
+
+  <div class="lbl">Corpo do e-mail</div>
+  <div id="email" style="font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:11pt;line-height:1.45;color:#000000;background:#ffffff">
+
+<p style="margin:0 0 12px 0">Olá, [Nome],</p>
+
+<p style="margin:0 0 12px 0">Para dimensionar e precificar a migração do ambiente da [Empresa] com segurança, preciso de números reais do que existe hoje no Microsoft 365. Para isso uso o script <b>SharePoint - OneDrive - Exchange Usage Report</b>, que gera um relatório em HTML com esses dados, sem alterar nada no ambiente.</p>
+
+<p style="margin:16px 0 6px 0"><b>O que é o script</b></p>
+<p style="margin:0 0 12px 0">É um script em PowerShell que consulta o Microsoft Graph e monta um único arquivo HTML, que abre em qualquer navegador. Ele é <b>somente leitura</b>: todas as permissões solicitadas são de leitura, e nada é enviado para fora. O arquivo é gerado na própria máquina onde o script roda. O relatório tem versões em inglês, português e espanhol.</p>
+
+<p style="margin:16px 0 6px 0"><b>Quais informações ele mostra</b></p>
+<p style="margin:0 0 4px 0"><i>SharePoint</i></p>
+<ul style="margin:0 0 10px 0;padding-left:24px">
+  <li>Espaço total utilizado e quantidade de sites e de arquivos.</li>
+  <li>Lista de sites com tamanho, número de arquivos, tipo, proprietário e última atividade.</li>
+  <li>Quais sites são públicos, privados ou sem grupo, quais estão sem owner e quais são "migráveis" (criados por usuários) ou de sistema.</li>
+  <li>Rankings dos 10 sites que mais consomem espaço e dos 10 com mais arquivos.</li>
+</ul>
+<p style="margin:0 0 4px 0"><i>OneDrive</i></p>
+<ul style="margin:0 0 10px 0;padding-left:24px">
+  <li>Espaço alocado e usado, contas e quantidade de arquivos.</li>
+  <li>Consumo por usuário e as contas que mais usam espaço.</li>
+</ul>
+<p style="margin:0 0 4px 0"><i>Exchange</i></p>
+<ul style="margin:0 0 12px 0;padding-left:24px">
+  <li>Quantidade de caixas de e-mail, espaço usado, itens e uso da cota.</li>
+  <li>Caixas com arquivo morto, caixas inativas há mais de 90 dias e, opcionalmente, caixas compartilhadas e retenção por litígio.</li>
+</ul>
+
+<p style="margin:16px 0 6px 0"><b>Por que isso é importante para precificar a migração</b></p>
+<ul style="margin:0 0 12px 0;padding-left:24px">
+  <li><b>Volume (GB/TB):</b> define o tempo de transferência, a janela de migração e o esforço de cada etapa.</li>
+  <li><b>Quantidade de arquivos:</b> a velocidade de migração depende mais do número de itens do que do tamanho. Muitos arquivos pequenos levam mais tempo do que poucos arquivos grandes.</li>
+  <li><b>Número e tipo de sites:</b> mostra quantos sites precisam ser migrados e quais são de sistema e ficam de fora, o que delimita o escopo.</li>
+  <li><b>Público, privado e sem owner:</b> indica a complexidade de permissões e de governança. Sites sem proprietário precisam de uma decisão antes da migração.</li>
+  <li><b>OneDrive por usuário:</b> permite planejar a migração em lotes e estimar o esforço por pessoa.</li>
+  <li><b>Caixas de e-mail e arquivos mortos:</b> dimensionam o volume de e-mail e a complexidade das caixas com arquivo morto ou retenção.</li>
+  <li><b>Itens inativos ou abandonados:</b> são candidatos a ficar fora da migração ou a ser arquivados, o que reduz volume e custo.</li>
+</ul>
+<p style="margin:0 0 12px 0">Com esses números, a proposta fica baseada em dados do ambiente de vocês, e não em estimativas, com menos risco de retrabalho e de surpresas no prazo ou no valor.</p>
+
+<p style="margin:16px 0 6px 0"><b>Como executar</b></p>
+<ol style="margin:0 0 12px 0;padding-left:24px">
+  <li>Baixe o script no GitHub: <a href="https://github.com/Ch1c4n0/SharePoint-OneDrive-Exchange-Usage-Report" style="color:#0563c1"><b>https://github.com/Ch1c4n0/SharePoint-OneDrive-Exchange-Usage-Report</b></a><br>Clique em <i>Code → Download ZIP</i> e extraia. Mantenha <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">Get-SharePointReport.ps1</span> e <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">template.html</span> na mesma pasta.</li>
+  <li>Confira a integridade do arquivo (recomendado): abra o PowerShell na pasta e execute <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">Get-FileHash .\Get-SharePointReport.ps1 -Algorithm SHA256</span>. O resultado deve ser exatamente este:<br><span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">1CAF66BB8CFD3BD873BF0769A96A418179D1046FF59F731610AEF2B46AFA802A</span><br>Se for diferente, não execute o script e baixe novamente do repositório oficial. O mesmo valor está no README e no arquivo <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">SHA256SUMS.txt</span> do repositório.</li>
+  <li>Abra o PowerShell nessa pasta. Se o Windows bloquear o arquivo baixado, execute <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">Unblock-File .\Get-SharePointReport.ps1</span>.</li>
+  <li>Execute: <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">.\Get-SharePointReport.ps1</span></li>
+  <li>No menu, escolha a opção <b>5</b> (SharePoint + OneDrive + Exchange). A opção 0 encerra e desconecta.</li>
+  <li>O script mostra as permissões necessárias e abre o login da Microsoft. Entre com uma conta com função de leitura, como <i>Global Reader</i> e <i>Reports Reader</i>, ou <i>SharePoint Administrator</i> e <i>Exchange Administrator</i>. Na primeira vez, um administrador pode precisar consentir as permissões. Se o pop-up não aparecer, execute com <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">-UseDeviceCode</span>.</li>
+  <li>Acompanhe a barra de progresso. O arquivo <span style="font-family:Consolas,'Courier New',monospace;font-size:10pt;background:#f1f3f5">Relatorio-...html</span> é salvo na pasta do script e abre no navegador.</li>
+</ol>
+
+<p style="margin:16px 0 6px 0"><b>Observações</b></p>
+<ul style="margin:0 0 12px 0;padding-left:24px">
+  <li>Os relatórios de uso do Microsoft 365 têm de 24 a 48 horas de atraso. Isso não afeta o dimensionamento.</li>
+  <li>O relatório contém dados do ambiente de vocês. Peço que me envie o arquivo por um canal seguro.</li>
+  <li>O guia completo, com imagens, está no README do repositório, em português, inglês e espanhol.</li>
+</ul>
+
+<p style="margin:0 0 12px 0">Fico à disposição para acompanhar a primeira execução, caso queiram.</p>
+
+<p style="margin:0 0 2px 0">Atenciosamente,</p>
+<p style="margin:0 0 2px 0"><b>Marcelo Gonçalves</b></p>
+<p style="margin:0">LinkedIn: <a href="https://br.linkedin.com/in/marcelocloud" style="color:#0563c1">https://br.linkedin.com/in/marcelocloud</a></p>
+
+  </div>
+</main>
+<div id="toast"></div>
+<script>
+  function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2200); }
+  function copyText(txt,msg){ navigator.clipboard.writeText(txt).then(()=>toast(msg||'Copiado')).catch(()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('subject')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); toast(msg||'Copiado'); }); }
+  function copyBody(){
+    const el=document.getElementById('email'), r=document.createRange(); r.selectNodeContents(el);
+    const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    toast(ok?'Corpo copiado: cole no Outlook com Ctrl+V':'Selecionado: pressione Ctrl+C');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft 365 Report</title>
+<style>
+  :root{
+    --bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--soft:#f8fafc;
+    --blue:#2563eb;--teal:#0d9488;--violet:#7c3aed;--amber:#d97706;--green:#16a34a;--red:#dc2626;--slate:#64748b;
+    --shadow:0 1px 3px rgba(15,23,42,.08),0 8px 24px rgba(15,23,42,.05);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0b1220;--card:#131c2e;--ink:#e2e8f0;--mut:#94a3b8;--line:#25324a;--soft:#0f1829;
+    --blue:#60a5fa;--teal:#2dd4bf;--violet:#a78bfa;--amber:#fbbf24;--green:#4ade80;--red:#f87171;--slate:#94a3b8;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI",system-ui,sans-serif}
+  .hero{background:linear-gradient(120deg,#1d4ed8,#7c3aed 60%,#0d9488);color:#fff;padding:30px 24px 64px}
+  .in{max-width:1480px;margin:auto}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .hero h1{margin:0;font-size:26px;font-weight:600}
+  .hero .sub{opacity:.85;font-size:13px;margin-top:6px}
+  .hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 12px;font-size:12px}
+  .corner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+  .logo{background:#fff;border-radius:12px;padding:8px 14px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .logo img{display:block;max-height:44px;max-width:220px}
+  .lang{display:inline-flex;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px}
+  .lang button{border:0;background:none;color:#fff;font:inherit;font-size:12px;font-weight:700;padding:5px 13px;border-radius:99px;cursor:pointer;letter-spacing:.04em}
+  .lang button.on{background:#fff;color:#4c1d95}
+  main{max-width:1480px;margin:-40px auto 0;padding:0 24px 48px}
+  .tabs{display:inline-flex;background:var(--card);border-radius:99px;padding:4px;box-shadow:var(--shadow);margin-bottom:18px}
+  .tab{border:0;background:none;color:var(--mut);padding:9px 24px;border-radius:99px;cursor:pointer;font:inherit;font-weight:600}
+  .tab.on{background:var(--blue);color:#fff}
+  .tab[data-t=od].on{background:var(--teal);color:#06201d}
+  .tab[data-t=ex].on{background:var(--violet);color:#fff}
+  .note{background:#fffbeb;color:#92400e;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:13px}
+  .grid{display:grid;gap:16px;margin-bottom:18px}
+  /* cards distribuídos em linhas equilibradas; a última linha estica para não deixar buracos */
+  .kpis{display:flex;flex-wrap:wrap}
+  .kpis>.kpi{flex:1 1 calc((100% - (var(--cols,5) - 1) * 16px) / var(--cols,5));min-width:170px}
+  .two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+  .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--line);min-width:0}
+  .kpi{border-top:4px solid var(--c,var(--blue))}
+  .lbl{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .val{font-size:28px;font-weight:700;margin-top:4px;color:var(--c,var(--ink))}
+  .hint{color:var(--mut);font-size:12px;margin-top:4px}
+  .bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;background:var(--c,var(--blue));border-radius:99px}
+  h2{font-size:15px;margin:0 0 14px;font-weight:600}
+  .rank{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:6px 0}
+  .rank .pos{color:var(--mut);font-weight:700;font-size:12px}
+  .rank .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  .rank .tr{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .rank .tr i{display:block;height:100%;border-radius:99px}
+  .rank .v{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+  .donutbox{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none}
+  .donut::after{content:"";position:absolute;inset:26px;background:var(--card);border-radius:50%}
+  .donut b{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:20px}
+  .leg{display:grid;gap:6px;font-size:13px}
+  .leg span{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  input,select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  input{flex:1;min-width:240px}
+  .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:900px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{background:var(--soft);cursor:pointer;user-select:none;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;position:sticky;top:0}
+  tbody tr:hover{background:var(--soft)}
+  .n{text-align:right;font-variant-numeric:tabular-nums}
+  .ell{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mono{font-family:Consolas,monospace;font-size:12px;color:var(--mut)}
+  .mini{height:5px;background:var(--line);border-radius:9px;margin-top:4px;overflow:hidden;min-width:70px}
+  .mini i{display:block;height:100%;background:var(--c,var(--blue))}
+  a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+  .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+  .t-pub{background:#fef3c7;color:#92400e}.t-pri{background:#dcfce7;color:#166534}.t-ind{background:#e2e8f0;color:#334155}
+  .t-tipo{background:#ede9fe;color:#5b21b6}.t-sem{background:#fee2e2;color:#991b1b}
+  @media (prefers-color-scheme:dark){.t-pub{background:#4a3410;color:#fbbf24}.t-pri{background:#12351f;color:#4ade80}.t-ind{background:#2a374e;color:#cbd5e1}.t-tipo{background:#2c2250;color:#c4b5fd}.t-sem{background:#4c1d1d;color:#fca5a5}.note{background:#3a2e0b;color:#fcd34d;border-color:#5b4513}}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mut);font-size:12px}
+  button.more{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 16px;cursor:pointer;font:inherit}
+  .hide{display:none}
+  .site-foot{max-width:1480px;margin:0 auto;padding:18px 24px 32px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .site-foot a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+  @media(max-width:560px){.two{grid-template-columns:1fr}.rank{grid-template-columns:20px 1fr auto}.rank .tr{display:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+  <div class="top">
+    <div>
+      <h1 id="h1"></h1>
+      <div class="sub" id="tenant"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="corner">
+      <div class="logo hide" id="logo"><img id="logoimg" alt="logo"></div>
+      <div class="lang" id="lang">
+        <button data-l="en">EN</button><button data-l="pt">PT</button><button data-l="es">ES</button>
+      </div>
+    </div>
+  </div>
+</div></div>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div id="note" class="note hide"></div>
+  <section id="sp"></section>
+  <section id="od" class="hide"></section>
+  <section id="ex" class="hide"></section>
+</main>
+<footer class="site-foot">
+  <span id="devtxt"></span>
+  <a href="https://br.linkedin.com/in/marcelocloud" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+    LinkedIn
+  </a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+
+// ====================== Idiomas ======================
+const T = {
+pt:{loc:'pt-BR',dec:',',title:'Relatório Microsoft 365',dev:'Desenvolvido por Marcelo Gonçalves',gen:'gerado em',by:'por',cReport:'Relatório',cPeriod:'Período',cData:'Dados do Graph de',nd:'n/d',
+ note:'Os nomes e URLs estão <b>ocultos</b> pelo tenant nos relatórios do Microsoft 365, por isso os itens aparecem por identificador. Para ver os nomes reais, um administrador pode desmarcar a ocultação em Admin Center &gt; Configurações &gt; Configurações da organização &gt; Relatórios (o script é somente leitura e nunca altera essa configuração). A classificação público/privado/sem grupo continua válida, pois é feita pelo ID do site.',
+ quotaTotal:'Cota total do tenant',quotaHint:'Use -QuotaTB ou o módulo SPO',used:'Espaço utilizado',quotaUse:'{0} da cota · livre {1}',activeSites:'Sites ativos',files:'Arquivos',
+ migSites:'Sites migráveis',migHint:'{0} de sistema · {1} a migrar',pubSites:'Sites públicos',priSites:'Sites privados',ngSites:'Sites sem grupo',noOwnerSites:'Sites sem owner',unclass:'Não classificados',unclassHint:'Grupo sem vínculo encontrado',ofSites:'{0} dos sites',
+ topSpaceSites:'🏆 Top 10 · sites que mais consomem espaço',topFilesSites:'📄 Top 10 · sites com mais arquivos',accessDonut:'Acesso dos sites',typeDonut:'Sites por tipo',noType:'(sem tipo)',
+ details:'Detalhamento',search:'Buscar por nome, URL, proprietário...',all:'todos',showing:'Exibindo {0} de {1} (total {2})',more:'Mostrar mais',
+ cSite:'Site',cUrl:'URL',cType:'Tipo',cAccess:'Acesso',cMig:'Migração',cOwner:'Owner',cFiles:'Arquivos',cSize:'Tamanho',cLast:'Últ. atividade',cUser:'Usuário',cLogin:'Login',cUsed:'Usado',cAlloc:'Alocado',cPctUse:'% uso',cBox:'Caixa',cItems:'Itens',cQuota:'Cota',cPctQuota:'% da cota',cDel:'Itens excluídos',cArch:'Arquivo morto',yes:'Sim',no:'Não',
+ whyTpl:'Template de sistema: {0}',whyUrl:'URL padrão de sistema',whyUser:'Site criado por usuário/administrador',
+ totalAlloc:'Total alocado',ofAlloc:'{0} do alocado',odAcc:'Contas OneDrive',over75:'Contas > 75% de uso',topSpaceUsers:'🏆 Top 10 · usuários que mais consomem espaço',topFilesUsers:'📄 Top 10 · usuários com mais arquivos',occupancy:'Ocupação do espaço alocado',free:'Livre',bandsAcc:'Contas por faixa de uso',
+ boxes:'Caixas de e-mail',itemsK:'Itens',over75q:'Caixas > 75% da cota',withArch:'Com arquivo morto',inactive:'Inativas (> 90 dias)',inactHint:'Sem atividade ou nunca usadas',shared:'Caixas compartilhadas',litig:'Litigation hold',archSpace:'Espaço dos arquivos mortos',
+ topSpaceBoxes:'🏆 Top 10 · caixas que mais consomem espaço',topItemsBoxes:'📧 Top 10 · caixas com mais itens',bandsQuota:'Caixas por faixa de uso da cota',byType:'Caixas por tipo',archDonut:'Arquivo morto',
+ V:{}},
+en:{loc:'en-US',dec:'.',title:'Microsoft 365 Report',dev:'Developed by Marcelo Gonçalves',gen:'generated on',by:'by',cReport:'Report',cPeriod:'Period',cData:'Graph data from',nd:'n/a',
+ note:'Names and URLs are <b>concealed</b> by the tenant in Microsoft 365 reports, so items are shown by identifier. To see real names, an administrator can clear the concealment option in Admin Center &gt; Settings &gt; Org settings &gt; Reports (the script is read-only and never changes this setting). The public/private/no-group classification remains valid because it uses the site ID.',
+ quotaTotal:'Tenant total quota',quotaHint:'Use -QuotaTB or the SPO module',used:'Storage used',quotaUse:'{0} of quota · {1} free',activeSites:'Active sites',files:'Files',
+ migSites:'Migratable sites',migHint:'{0} system · {1} to migrate',pubSites:'Public sites',priSites:'Private sites',ngSites:'Sites without group',noOwnerSites:'Sites without owner',unclass:'Unclassified',unclassHint:'Group with no site link found',ofSites:'{0} of sites',
+ topSpaceSites:'🏆 Top 10 · sites using the most storage',topFilesSites:'📄 Top 10 · sites with the most files',accessDonut:'Site access',typeDonut:'Sites by type',noType:'(no type)',
+ details:'Details',search:'Search by name, URL, owner...',all:'all',showing:'Showing {0} of {1} (total {2})',more:'Show more',
+ cSite:'Site',cUrl:'URL',cType:'Type',cAccess:'Access',cMig:'Migration',cOwner:'Owner',cFiles:'Files',cSize:'Size',cLast:'Last activity',cUser:'User',cLogin:'Login',cUsed:'Used',cAlloc:'Allocated',cPctUse:'% used',cBox:'Mailbox',cItems:'Items',cQuota:'Quota',cPctQuota:'% of quota',cDel:'Deleted items',cArch:'Archive',yes:'Yes',no:'No',
+ whyTpl:'System template: {0}',whyUrl:'Default system URL',whyUser:'Site created by a user/administrator',
+ totalAlloc:'Total allocated',ofAlloc:'{0} of allocated',odAcc:'OneDrive accounts',over75:'Accounts > 75% used',topSpaceUsers:'🏆 Top 10 · users using the most storage',topFilesUsers:'📄 Top 10 · users with the most files',occupancy:'Allocated space usage',free:'Free',bandsAcc:'Accounts by usage band',
+ boxes:'Mailboxes',itemsK:'Items',over75q:'Mailboxes > 75% of quota',withArch:'With archive',inactive:'Inactive (> 90 days)',inactHint:'No activity or never used',shared:'Shared mailboxes',litig:'Litigation hold',archSpace:'Archive storage',
+ topSpaceBoxes:'🏆 Top 10 · mailboxes using the most storage',topItemsBoxes:'📧 Top 10 · mailboxes with the most items',bandsQuota:'Mailboxes by quota usage band',byType:'Mailboxes by type',archDonut:'Archive',
+ V:{'Público':'Public','Privado':'Private','Sem grupo':'No group','Indeterminado':'Undetermined','Sem owner':'No owner','Com owner':'Has owner','Migrável':'Migratable','Sistema':'System','Com arquivo morto':'With archive','Sem arquivo morto':'No archive'}},
+es:{loc:'es-ES',dec:',',title:'Informe de Microsoft 365',dev:'Desarrollado por Marcelo Gonçalves',gen:'generado el',by:'por',cReport:'Informe',cPeriod:'Período',cData:'Datos de Graph del',nd:'n/d',
+ note:'Los nombres y URL están <b>ocultos</b> por el tenant en los informes de Microsoft 365, por eso los elementos se muestran por identificador. Para ver los nombres reales, un administrador puede desmarcar la ocultación en Admin Center &gt; Configuración &gt; Configuración de la organización &gt; Informes (el script es de solo lectura y nunca cambia esta configuración). La clasificación público/privado/sin grupo sigue siendo válida, pues usa el ID del sitio.',
+ quotaTotal:'Cuota total del tenant',quotaHint:'Use -QuotaTB o el módulo SPO',used:'Espacio utilizado',quotaUse:'{0} de la cuota · {1} libre',activeSites:'Sitios activos',files:'Archivos',
+ migSites:'Sitios migrables',migHint:'{0} de sistema · {1} por migrar',pubSites:'Sitios públicos',priSites:'Sitios privados',ngSites:'Sitios sin grupo',noOwnerSites:'Sitios sin propietario',unclass:'Sin clasificar',unclassHint:'Grupo sin vínculo encontrado',ofSites:'{0} de los sitios',
+ topSpaceSites:'🏆 Top 10 · sitios que más espacio consumen',topFilesSites:'📄 Top 10 · sitios con más archivos',accessDonut:'Acceso de los sitios',typeDonut:'Sitios por tipo',noType:'(sin tipo)',
+ details:'Detalle',search:'Buscar por nombre, URL, propietario...',all:'todos',showing:'Mostrando {0} de {1} (total {2})',more:'Mostrar más',
+ cSite:'Sitio',cUrl:'URL',cType:'Tipo',cAccess:'Acceso',cMig:'Migración',cOwner:'Propietario',cFiles:'Archivos',cSize:'Tamaño',cLast:'Últ. actividad',cUser:'Usuario',cLogin:'Inicio de sesión',cUsed:'Usado',cAlloc:'Asignado',cPctUse:'% uso',cBox:'Buzón',cItems:'Elementos',cQuota:'Cuota',cPctQuota:'% de la cuota',cDel:'Elementos eliminados',cArch:'Archivo',yes:'Sí',no:'No',
+ whyTpl:'Plantilla de sistema: {0}',whyUrl:'URL estándar de sistema',whyUser:'Sitio creado por un usuario/administrador',
+ totalAlloc:'Total asignado',ofAlloc:'{0} de lo asignado',odAcc:'Cuentas de OneDrive',over75:'Cuentas > 75% de uso',topSpaceUsers:'🏆 Top 10 · usuarios que más espacio consumen',topFilesUsers:'📄 Top 10 · usuarios con más archivos',occupancy:'Uso del espacio asignado',free:'Libre',bandsAcc:'Cuentas por franja de uso',
+ boxes:'Buzones de correo',itemsK:'Elementos',over75q:'Buzones > 75% de la cuota',withArch:'Con archivo',inactive:'Inactivos (> 90 días)',inactHint:'Sin actividad o nunca usados',shared:'Buzones compartidos',litig:'Litigation hold',archSpace:'Espacio de archivos',
+ topSpaceBoxes:'🏆 Top 10 · buzones que más espacio consumen',topItemsBoxes:'📧 Top 10 · buzones con más elementos',bandsQuota:'Buzones por franja de uso de cuota',byType:'Buzones por tipo',archDonut:'Archivo',
+ V:{'Público':'Público','Privado':'Privado','Sem grupo':'Sin grupo','Indeterminado':'Indeterminado','Sem owner':'Sin propietario','Com owner':'Con propietario','Migrável':'Migrable','Sistema':'Sistema','Com arquivo morto':'Con archivo','Sem arquivo morto':'Sin archivo'}}
+};
+let lang = 'en';   // inglês é o idioma padrão; a última escolha do usuário é lembrada
+try { const s = localStorage.getItem('rel-lang'); if (T[s]) lang = s; } catch(e) {}
+const t = (k, ...a) => (T[lang][k] ?? T.pt[k] ?? k).replace(/\{(\d)\}/g, (m,i) => a[i]);
+const tv = v => T[lang].V[v] ?? v;   // traduz valores canônicos (Público, Privado...)
+
+// ====================== Helpers ======================
+const $ = (s, r=document) => r.querySelector(s);
+const fmtN = n => (n||0).toLocaleString(T[lang].loc);
+const fmtB = b => { if(!b) return '0 B'; const u=['B','KB','MB','GB','TB','PB'], i=Math.min(Math.floor(Math.log(b)/Math.log(1024)),5); return (b/Math.pow(1024,i)).toFixed(i?2:0).replace('.',T[lang].dec)+' '+u[i]; };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (a,b) => b ? Math.min(100, a/b*100) : 0;
+const p1 = v => v.toFixed(1).replace('.',T[lang].dec)+'%';
+const short = s => /^[0-9A-F]{24,}$/i.test(s||'') ? s.slice(0,8)+'…' : s;
+const isHash = s => /^[0-9A-F]{24,}$/i.test(s||'');
+const kpi = (l,v,c,extra='') => `<div class="card kpi" style="--c:${c}"><div class="lbl">${l}</div><div class="val">${v}</div>${extra}</div>`;
+const bar = (p,c) => `<div class="bar" style="--c:${c}"><i style="width:${p.toFixed(1)}%"></i></div>`;
+const PAL = ['#7c3aed','#0d9488','#f59e0b','#2563eb','#ec4899','#64748b'];
+
+function rank(title, rows, labelFn, valFn, fmt, color) {
+  const top = [...rows].sort((a,b)=>valFn(b)-valFn(a)).slice(0,10), max = Math.max(...top.map(valFn),1);
+  return `<div class="card"><h2>${title}</h2>${top.map((x,i)=>`
+    <div class="rank"><span class="pos">${i+1}</span><span class="nm" title="${esc(labelFn(x))}">${esc(labelFn(x))}</span>
+    <div class="tr"><i style="width:${valFn(x)/max*100}%;background:${color}"></i></div><span class="v">${fmt(valFn(x))}</span></div>`).join('')}</div>`;
+}
+function donut(title, parts, center, fv=fmtN) {
+  const tot = parts.reduce((a,p)=>a+p.v,0) || 1; let acc = 0;
+  const grad = parts.map(p => { const s=acc/tot*100; acc+=p.v; return `${p.c} ${s}% ${acc/tot*100}%`; }).join(',');
+  return `<div class="card"><h2>${title}</h2><div class="donutbox"><div class="donut" style="background:conic-gradient(${grad})"><b>${center}</b></div>
+    <div class="leg">${parts.map(p=>`<div><span style="background:${p.c}"></span>${esc(p.l)}: <b>${fv(p.v)}</b></div>`).join('')}</div></div></div>`;
+}
+function table(id, cols, rows) {
+  return `<div class="card"><h2>${t('details')}</h2>
+  <div class="tools"><input id="${id}-q" placeholder="${esc(t('search'))}">${cols.filter(c=>c.filter).map(c=>`<select id="${id}-f-${c.k}"><option value="">${c.h}: ${t('all')}</option>${[...new Set(rows.map(r=>r[c.k]))].sort().map(v=>`<option value="${esc(v)}">${esc(tv(v))}</option>`).join('')}</select>`).join('')}</div>
+  <div class="wrap"><table><thead><tr>${cols.map(c=>`<th class="${c.n?'n':''}" data-k="${c.k}">${c.h} ↕</th>`).join('')}</tr></thead><tbody id="${id}-b"></tbody></table></div>
+  <div class="foot"><span id="${id}-c"></span><button class="more hide" id="${id}-m">${t('more')}</button></div></div>`;
+}
+function wire(id, cols, rows) {
+  let sort = {k: cols.find(c=>c.def).k, d:-1}, lim = 100;
+  const draw = () => {
+    const q = $(`#${id}-q`).value.toLowerCase();
+    let r = rows.filter(x => JSON.stringify(Object.values(x)).toLowerCase().includes(q));
+    cols.filter(c=>c.filter).forEach(c => { const v=$(`#${id}-f-${c.k}`).value; if (v) r = r.filter(x => x[c.k]===v); });
+    r.sort((a,b)=>(typeof a[sort.k]==='number'?a[sort.k]-b[sort.k]:String(a[sort.k]??'').localeCompare(String(b[sort.k]??''),T[lang].loc))*sort.d);
+    $(`#${id}-c`).textContent = t('showing', fmtN(Math.min(lim,r.length)), fmtN(r.length), fmtN(rows.length));
+    $(`#${id}-m`).classList.toggle('hide', r.length<=lim);
+    $(`#${id}-b`).innerHTML = r.slice(0,lim).map(x=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}">${c.f(x)}</td>`).join('')}</tr>`).join('');
+  };
+  $(`#${id}-q`).oninput = () => { lim=100; draw(); };
+  cols.filter(c=>c.filter).forEach(c => $(`#${id}-f-${c.k}`).onchange = () => { lim=100; draw(); });
+  $(`#${id}-m`).onclick = () => { lim+=200; draw(); };
+  $(`#${id}-b`).closest('table').querySelectorAll('th').forEach(th => th.onclick = () => { const k=th.dataset.k; sort={k,d:sort.k===k?-sort.d:-1}; draw(); });
+  draw();
+}
+
+// ====================== Dados derivados (independentes de idioma) ======================
+const SYS_TIPO = /app ?catalog|apps? catalog|search|srchcen|content ?type ?hub|cthub|my ?site ?host|spsmsitehost|redirect|tenant ?admin|point ?publishing|compliance|policyctr|ediscovery|review ?set|records ?center|home ?site|sharepoint online configuration|project web|personal|onedrive|spsperson/i;
+const SYS_URL = /^https?:\/\/[^\/]+\/?$|\/(search|portals\/hub|portals\/community|sites\/appcatalog|sites\/contenttypehub|sites\/compliancepolicycenter|sites\/pwa|sites\/review\w*)\/?$/i;
+if (DATA.sp) DATA.sp.lista.forEach(x => {
+  x.rotulo = (x.nome && x.nome!=='(oculto)') ? x.nome : short(x.dono || '?');
+  x.acessoV = x.acesso;
+  x.ownerSt = x.semDono ? 'Sem owner' : 'Com owner';
+  const mt = SYS_TIPO.test(x.tipo||''), mu = x.url && SYS_URL.test(x.url);
+  x.migravel = (mt || mu) ? 'Sistema' : 'Migrável';
+  x.why = mt ? ['whyTpl', x.tipo] : mu ? ['whyUrl'] : ['whyUser'];
+});
+if (DATA.od) DATA.od.lista.forEach(x => { x.rotulo = short(x.dono) || short(x.upn) || '?'; x.p = pct(x.usado, x.alocado); });
+if (DATA.ex) DATA.ex.lista.forEach(x => {
+  x.rotulo = short(x.nome) || short(x.upn) || '?';
+  x.p = pct(x.usado, x.cota);
+  x.dias = x.ultima ? Math.floor((Date.now() - new Date(x.ultima)) / 864e5) : null;
+  x.inativa = x.dias === null || x.dias > 90;
+  x.arqSt = x.temArquivo ? 'Com arquivo morto' : 'Sem arquivo morto';
+  x.tipoV = x.tipo || t('nd');
+});
+
+// ====================== Seções ======================
+function renderSP() {
+  const sp = DATA.sp;
+  const accCls = {'Público':'t-pub','Privado':'t-pri'};
+  const maxF = Math.max(...sp.lista.map(x=>x.arquivos),1), maxS = Math.max(...sp.lista.map(x=>x.usado),1);
+  const cnt = k => sp.lista.filter(x=>x.acessoV===k).length;
+  const nInd = cnt('Indeterminado'), nMig = sp.lista.filter(x=>x.migravel==='Migrável').length;
+  const nSemDono = sp.lista.filter(x=>x.semDono).length;
+  const spP = pct(sp.usado, sp.quota);
+  const accKpi = (l,k,c) => kpi(l, fmtN(cnt(k)), c, `<div class="hint">${t('ofSites', p1(pct(cnt(k), sp.sites)))}</div>`);
+  const cols = [
+    {k:'rotulo', h:t('cSite'), f:x=>`<div class="ell" title="${esc(x.rotulo)}"><b>${esc(x.rotulo)}</b></div>`},
+    ...(sp.lista.some(x=>x.url) ? [{k:'url', h:t('cUrl'), f:x=>/^https?:\/\//i.test(x.url||'')?`<div class="ell"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>`:'-'}] : []),
+    {k:'tipo', h:t('cType'), filter:1, f:x=>`<span class="tag t-tipo">${esc(x.tipo)}</span>`},
+    {k:'acessoV', h:t('cAccess'), filter:1, f:x=>`<span class="tag ${accCls[x.acessoV]||'t-ind'}">${esc(tv(x.acessoV))}</span>`},
+    {k:'migravel', h:t('cMig'), filter:1, f:x=>`<span class="tag ${x.migravel==='Migrável'?'t-pri':'t-ind'}" title="${esc(t(x.why[0], x.why[1]))}">${esc(tv(x.migravel))}</span>`},
+    {k:'ownerSt', h:t('cOwner'), filter:1, f:x=>x.semDono?`<span class="tag t-sem">${esc(tv('Sem owner'))}</span>`:`<div class="ell ${isHash(x.dono)?'mono':''}" title="${esc(x.dono)}">${esc(short(x.dono)||'-')}</div>`},
+    {k:'arquivos', h:t('cFiles'), n:1, f:x=>`${fmtN(x.arquivos)}<div class="mini" style="--c:var(--violet)"><i style="width:${x.arquivos/maxF*100}%"></i></div>`},
+    {k:'usado', h:t('cSize'), n:1, def:1, f:x=>`${fmtB(x.usado)}<div class="mini" style="--c:var(--blue)"><i style="width:${x.usado/maxS*100}%"></i></div>`},
+    {k:'ultima', h:t('cLast'), f:x=>esc(x.ultima||'-')},
+  ];
+  const types = Object.entries(sp.lista.reduce((a,x)=>{const k=x.tipo||t('noType'); a[k]=(a[k]||0)+1; return a;},{})).map(([l,v],i)=>({l,v,c:PAL[i%6]}));
+  $('#sp').innerHTML = `
+    <div class="grid kpis">
+      ${kpi(t('quotaTotal'), sp.quota?fmtB(sp.quota):t('nd'), 'var(--slate)', sp.quota?'':`<div class="hint">${t('quotaHint')}</div>`)}
+      ${kpi(t('used'), fmtB(sp.usado), 'var(--blue)', sp.quota?bar(spP,'var(--blue)')+`<div class="hint">${t('quotaUse', p1(spP), fmtB(Math.max(sp.quota-sp.usado,0)))}</div>`:'')}
+      ${kpi(t('activeSites'), fmtN(sp.sites), 'var(--teal)')}
+      ${kpi(t('files'), fmtN(sp.arqs), 'var(--violet)')}
+      ${kpi(t('migSites'), fmtN(nMig), 'var(--green)', `<div class="hint">${t('migHint', fmtN(sp.sites-nMig), fmtB(sp.lista.filter(x=>x.migravel==='Migrável').reduce((a,x)=>a+x.usado,0)))}</div>`)}
+      ${accKpi(t('pubSites'), 'Público', 'var(--amber)')}
+      ${accKpi(t('priSites'), 'Privado', 'var(--green)')}
+      ${accKpi(t('ngSites'), 'Sem grupo', 'var(--blue)')}
+      ${kpi(t('noOwnerSites'), fmtN(nSemDono), nSemDono?'var(--red)':'var(--green)', `<div class="hint">${t('ofSites', p1(pct(nSemDono, sp.sites)))}</div>`)}
+      ${nInd ? kpi(t('unclass'), fmtN(nInd), 'var(--slate)', `<div class="hint">${t('unclassHint')}</div>`) : ''}
+    </div>
+    <div class="grid two">
+      ${rank(t('topSpaceSites'), sp.lista, x=>x.rotulo, x=>x.usado, fmtB, 'linear-gradient(90deg,#2563eb,#60a5fa)')}
+      ${rank(t('topFilesSites'), sp.lista, x=>x.rotulo, x=>x.arquivos, fmtN, 'linear-gradient(90deg,#7c3aed,#c4b5fd)')}
+    </div>
+    <div class="grid two">
+      ${donut(t('accessDonut'), [{l:tv('Público'),v:cnt('Público'),c:'#f59e0b'},{l:tv('Privado'),v:cnt('Privado'),c:'#22c55e'},{l:tv('Sem grupo'),v:cnt('Sem grupo'),c:'#3b82f6'},{l:tv('Indeterminado'),v:nInd,c:'#94a3b8'}], fmtN(sp.sites))}
+      ${donut(t('typeDonut'), types, fmtN(sp.sites))}
+    </div>` + table('sp', cols, sp.lista);
+  wire('sp', cols, sp.lista);
+}
+
+function renderOD() {
+  const od = DATA.od;
+  const maxOF = Math.max(...od.lista.map(x=>x.arquivos),1), maxOS = Math.max(...od.lista.map(x=>x.usado),1);
+  const odP = pct(od.usado, od.alocado);
+  const pc = p => p>=90?'var(--red)':p>=75?'var(--amber)':'var(--teal)';
+  const cols = [
+    {k:'rotulo', h:t('cUser'), f:x=>`<div class="ell" title="${esc(x.dono)}"><b>${esc(x.rotulo)}</b></div>`},
+    {k:'upn', h:t('cLogin'), f:x=>`<div class="ell ${isHash(x.upn)?'mono':''}" title="${esc(x.upn)}">${esc(short(x.upn)||'-')}</div>`},
+    {k:'arquivos', h:t('cFiles'), n:1, f:x=>`${fmtN(x.arquivos)}<div class="mini" style="--c:var(--violet)"><i style="width:${x.arquivos/maxOF*100}%"></i></div>`},
+    {k:'usado', h:t('cUsed'), n:1, def:1, f:x=>`${fmtB(x.usado)}<div class="mini" style="--c:var(--blue)"><i style="width:${x.usado/maxOS*100}%"></i></div>`},
+    {k:'alocado', h:t('cAlloc'), n:1, f:x=>fmtB(x.alocado)},
+    {k:'p', h:t('cPctUse'), n:1, f:x=>`${p1(x.p)}<div class="mini" style="--c:${pc(x.p)}"><i style="width:${x.p}%"></i></div>`},
+    {k:'ultima', h:t('cLast'), f:x=>esc(x.ultima||'-')},
+  ];
+  const b = (a,z) => od.lista.filter(x=>x.p>=a&&x.p<z).length;
+  $('#od').innerHTML = `
+    <div class="grid kpis">
+      ${kpi(t('totalAlloc'), fmtB(od.alocado), 'var(--slate)')}
+      ${kpi(t('used'), fmtB(od.usado), 'var(--teal)', bar(odP,'var(--teal)')+`<div class="hint">${t('ofAlloc', p1(odP))}</div>`)}
+      ${kpi(t('odAcc'), fmtN(od.contas), 'var(--blue)')}
+      ${kpi(t('files'), fmtN(od.arqs), 'var(--violet)')}
+      ${kpi(t('over75'), fmtN(od.lista.filter(x=>x.p>=75).length), 'var(--red)')}
+    </div>
+    <div class="grid two">
+      ${rank(t('topSpaceUsers'), od.lista, x=>x.rotulo, x=>x.usado, fmtB, 'linear-gradient(90deg,#0d9488,#5eead4)')}
+      ${rank(t('topFilesUsers'), od.lista, x=>x.rotulo, x=>x.arquivos, fmtN, 'linear-gradient(90deg,#7c3aed,#c4b5fd)')}
+    </div>
+    <div class="grid two">
+      ${donut(t('occupancy'), [{l:t('cUsed'),v:od.usado,c:'#0d9488'},{l:t('free'),v:Math.max(od.alocado-od.usado,0),c:'#cbd5e1'}], p1(odP), fmtB)}
+      ${donut(t('bandsAcc'), [{l:'< 50%',v:b(0,50),c:'#14b8a6'},{l:'50–75%',v:b(50,75),c:'#3b82f6'},{l:'75–90%',v:b(75,90),c:'#f59e0b'},{l:'≥ 90%',v:b(90,Infinity),c:'#ef4444'}], fmtN(od.contas))}
+    </div>` + table('od', cols, od.lista);
+  wire('od', cols, od.lista);
+}
+
+function renderEX() {
+  const ex = DATA.ex;
+  const exPc = p => p>=90?'var(--red)':p>=75?'var(--amber)':'var(--violet)';
+  const maxEI = Math.max(...ex.lista.map(x=>x.itens),1), maxES = Math.max(...ex.lista.map(x=>x.usado),1);
+  const nAlta = ex.lista.filter(x=>x.cota && x.p>=75).length;
+  const nArq = ex.lista.filter(x=>x.temArquivo).length;
+  const nInat = ex.lista.filter(x=>x.inativa).length;
+  const cols = [
+    {k:'rotulo', h:t('cBox'), f:x=>`<div class="ell" title="${esc(x.nome)}"><b>${esc(x.rotulo)}</b></div>`},
+    {k:'upn', h:t('cLogin'), f:x=>`<div class="ell ${isHash(x.upn)?'mono':''}" title="${esc(x.upn)}">${esc(short(x.upn)||'-')}</div>`},
+    ...(ex.exo ? [{k:'tipoV', h:t('cType'), filter:1, f:x=>`<span class="tag t-tipo">${esc(x.tipoV)}</span>`}] : []),
+    {k:'itens', h:t('cItems'), n:1, f:x=>`${fmtN(x.itens)}<div class="mini" style="--c:var(--blue)"><i style="width:${x.itens/maxEI*100}%"></i></div>`},
+    {k:'usado', h:t('cUsed'), n:1, def:1, f:x=>`${fmtB(x.usado)}<div class="mini" style="--c:var(--violet)"><i style="width:${x.usado/maxES*100}%"></i></div>`},
+    {k:'cota', h:t('cQuota'), n:1, f:x=>x.cota?fmtB(x.cota):'-'},
+    {k:'p', h:t('cPctQuota'), n:1, f:x=>`${p1(x.p)}<div class="mini" style="--c:${exPc(x.p)}"><i style="width:${x.p}%"></i></div>`},
+    {k:'excItens', h:t('cDel'), n:1, f:x=>`${fmtN(x.excItens)} <span class="hint">(${fmtB(x.excTam)})</span>`},
+    {k:'arqSt', h:t('cArch'), filter:1, f:x=>`<span class="tag ${x.temArquivo?'t-pri':'t-ind'}">${x.temArquivo?t('yes'):t('no')}</span>${ex.exo&&x.arquivoMorto?` <span class="hint">${fmtB(x.arquivoMorto)}</span>`:''}`},
+    {k:'ultima', h:t('cLast'), f:x=>esc(x.ultima||'-')},
+  ];
+  const exoKpis = ex.exo ? `
+      ${kpi(t('shared'), fmtN(ex.lista.filter(x=>/shared/i.test(x.tipo||'')).length), 'var(--teal)')}
+      ${kpi(t('litig'), fmtN(ex.lista.filter(x=>x.litigio).length), 'var(--amber)')}
+      ${kpi(t('archSpace'), fmtB(ex.lista.reduce((a,x)=>a+(x.arquivoMorto||0),0)), 'var(--slate)')}` : '';
+  const d2 = ex.exo
+    ? donut(t('byType'), Object.entries(ex.lista.reduce((a,x)=>(a[x.tipoV]=(a[x.tipoV]||0)+1,a),{})).map(([l,v],i)=>({l,v,c:PAL[i%6]})), fmtN(ex.caixas))
+    : donut(t('archDonut'), [{l:tv('Com arquivo morto'),v:nArq,c:'#7c3aed'},{l:tv('Sem arquivo morto'),v:ex.caixas-nArq,c:'#cbd5e1'}], fmtN(ex.caixas));
+  const b = (a,z) => ex.lista.filter(x=>x.p>=a&&x.p<z).length;
+  $('#ex').innerHTML = `
+    <div class="grid kpis">
+      ${kpi(t('boxes'), fmtN(ex.caixas), 'var(--violet)')}
+      ${kpi(t('used'), fmtB(ex.usado), 'var(--blue)')}
+      ${kpi(t('itemsK'), fmtN(ex.itens), 'var(--teal)')}
+      ${kpi(t('over75q'), fmtN(nAlta), nAlta?'var(--red)':'var(--green)')}
+      ${kpi(t('withArch'), fmtN(nArq), 'var(--violet)')}
+      ${kpi(t('inactive'), fmtN(nInat), 'var(--amber)', `<div class="hint">${t('inactHint')}</div>`)}${exoKpis}
+    </div>
+    <div class="grid two">
+      ${rank(t('topSpaceBoxes'), ex.lista, x=>x.rotulo, x=>x.usado, fmtB, 'linear-gradient(90deg,#7c3aed,#c4b5fd)')}
+      ${rank(t('topItemsBoxes'), ex.lista, x=>x.rotulo, x=>x.itens, fmtN, 'linear-gradient(90deg,#2563eb,#93c5fd)')}
+    </div>
+    <div class="grid two">
+      ${donut(t('bandsQuota'), [{l:'< 50%',v:b(0,50),c:'#14b8a6'},{l:'50–75%',v:b(50,75),c:'#3b82f6'},{l:'75–90%',v:b(75,90),c:'#f59e0b'},{l:'≥ 90%',v:b(90,Infinity),c:'#ef4444'}], fmtN(ex.caixas))}
+      ${d2}
+    </div>` + table('ex', cols, ex.lista);
+  wire('ex', cols, ex.lista);
+}
+
+// ====================== Render geral ======================
+const avail = [['sp','SharePoint',DATA.sp],['od','OneDrive',DATA.od],['ex','Exchange',DATA.ex]].filter(a=>a[2]);
+let active = avail.length ? avail[0][0] : 'sp';
+
+function showTab() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t===active));
+  ['sp','od','ex'].forEach(id => $('#'+id).classList.toggle('hide', id!==active));
+}
+
+function render() {
+  document.documentElement.lang = {pt:'pt-BR',en:'en',es:'es'}[lang];
+  document.title = t('title');
+  $('#h1').textContent = t('title');
+  $('#devtxt').textContent = t('dev');
+  $('#tenant').textContent = `${DATA.tenant} · ${t('gen')} ${DATA.geradoEm} ${t('by')} ${DATA.usuario}`;
+  $('#chips').innerHTML = [`${t('cReport')}: ${DATA.titulo||''}`, `${t('cPeriod')}: ${DATA.periodo}`, `${t('cData')} ${DATA.refresh||t('nd')}`].map(s=>`<span class="chip">${esc(s)}</span>`).join('');
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l===lang));
+  $('#note').innerHTML = t('note');
+  $('#note').classList.toggle('hide', !DATA.ocultos);
+  $('#tabs').innerHTML = avail.map(a=>`<button class="tab" data-t="${a[0]}">${a[1]}</button>`).join('');
+  $('#tabs').classList.toggle('hide', avail.length < 2);
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { active = b.dataset.t; showTab(); });
+  if (DATA.sp) renderSP();
+  if (DATA.od) renderOD();
+  if (DATA.ex) renderEX();
+  document.querySelectorAll('.kpis').forEach(g => {
+    const n = g.children.length, rows = Math.ceil(n / 6);
+    g.style.setProperty('--cols', Math.ceil(n / rows));
+  });
+  showTab();
+}
+
+document.querySelectorAll('#lang button').forEach(b => b.onclick = () => {
+  lang = b.dataset.l;
+  try { localStorage.setItem('rel-lang', lang); } catch(e) {}
+  render();
+});
+if (DATA.logo) { $('#logoimg').src = DATA.logo; $('#logo').classList.remove('hide'); }
+render();
+</script>
+</body>
+</html>
