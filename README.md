@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/header-logos.svg" alt="Microsoft · SharePoint · OneDrive · Exchange Online" width="560">
+</p>
+
 # Microsoft 365 Usage Report
 
 🌐 **[English](#english) · [Português](#português) · [Español](#español)**
