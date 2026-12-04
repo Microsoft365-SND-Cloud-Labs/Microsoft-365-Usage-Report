@@ -1,0 +1,4 @@
+# Keep the script byte-for-byte as published so the SHA256 in SHA256SUMS.txt matches every download/clone
+*.ps1 -text
+*.html -text
+SHA256SUMS.txt -text
