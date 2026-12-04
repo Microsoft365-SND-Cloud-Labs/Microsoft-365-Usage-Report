@@ -20,6 +20,9 @@ Sim. Cada execução cria um arquivo novo com data e hora no nome. O menu volta 
 ### Posso gerar os três relatórios de uma vez?
 Sim, escolha a opção **5** (SharePoint + OneDrive + Exchange) e você recebe **um único HTML**.
 
+### Como sei quanto espaço as caixas compartilhadas ocupam?
+Gere o relatório do **Exchange** (opção 3 ou 5) e responda **S** à pergunta do EXO. Os cartões **UserMailbox** e **SharedMailbox** mostram a quantidade e o espaço total de cada tipo, e o gráfico **Espaço por tipo de caixa** mostra a proporção. Detalhes em [Entendendo o relatório](Entendendo-o-Relatorio).
+
 ### Os dados são em tempo real?
 Não. Os relatórios de uso da Microsoft têm **24 a 48 horas de atraso**. A data aparece no cabeçalho do relatório.
 

@@ -43,7 +43,7 @@ Get-FileHash .\Get-SharePointReport.ps1 -Algorithm SHA256
 | Arquivo | SHA256 esperado |
 | --- | --- |
 | `Get-SharePointReport.ps1` | `1caf66bb8cfd3bd873bf0769a96a418179d1046ff59f731610aef2b46afa802a` |
-| `template.html` | `9b410af20b3edaadf6d0251ac97b2e5b77f7630ba490ff769f9c0350faf67e40` |
+| `template.html` | `1bd4af5c7f5196fd00ba4ef78db0af1cd7a8d18cd8d464c586dcb5270f4892ab` |
 
 ### Comparação automática
 

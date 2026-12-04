@@ -139,7 +139,7 @@ Delegated Microsoft Graph permissions requested at sign-in (the script lists the
 
 **OneDrive** – total allocated, used, accounts, files, accounts above 75 % usage, Top 10 by size and by files, usage charts and a table per account.
 
-**Exchange** – mailboxes, storage, items, mailboxes above 75 % of quota, with archive, inactive for more than 90 days, Top 10 by size and items, quota-band chart and a table per mailbox. With EXO: mailbox type, shared mailboxes, litigation hold and archive size.
+**Exchange** – mailboxes, storage, items, mailboxes above 75 % of quota, with archive, inactive for more than 90 days, Top 10 by size and items, quota-band chart and a table per mailbox. With the EXO option the report also splits the tenant by **mailbox type**: cards with the number of mailboxes and the **total storage of UserMailbox and SharedMailbox** (plus other types such as RoomMailbox, when they exist), each with its share of the total storage and the average size per mailbox, a **"Storage by mailbox type"** chart and a **"Mailboxes by type"** chart. EXO also adds litigation hold and archive size. Sizes come from the Microsoft 365 mailbox usage report; the archive size read through EXO is shown separately.
 
 Every table can be **searched, filtered and sorted**; large tables show 100 rows at a time.
 
@@ -179,7 +179,7 @@ The repository publishes the SHA256 hash of the script and of the template in `S
 | File | Expected SHA256 (letter case does not matter) |
 | --- | --- |
 | `Get-SharePointReport.ps1` | `1caf66bb8cfd3bd873bf0769a96a418179d1046ff59f731610aef2b46afa802a` |
-| `template.html` | `9b410af20b3edaadf6d0251ac97b2e5b77f7630ba490ff769f9c0350faf67e40` |
+| `template.html` | `1bd4af5c7f5196fd00ba4ef78db0af1cd7a8d18cd8d464c586dcb5270f4892ab` |
 
 ```powershell
 # 1) hash of the file you downloaded (compare it with SHA256SUMS.txt)
@@ -353,7 +353,7 @@ Permissões delegadas do Microsoft Graph solicitadas no login (o script as lista
 
 **OneDrive** – total alocado, usado, contas, arquivos, contas acima de 75 % de uso, Top 10 por tamanho e por arquivos, gráficos de uso e tabela por conta.
 
-**Exchange** – caixas, espaço, itens, caixas acima de 75 % da cota, com arquivo morto, inativas há mais de 90 dias, Top 10 por tamanho e itens, gráfico por faixa de cota e tabela por caixa. Com EXO: tipo da caixa, caixas compartilhadas, litigation hold e tamanho do arquivo morto.
+**Exchange** – caixas, espaço, itens, caixas acima de 75 % da cota, com arquivo morto, inativas há mais de 90 dias, Top 10 por tamanho e itens, gráfico por faixa de cota e tabela por caixa. Com a opção EXO o relatório também separa o tenant por **tipo de caixa**: cartões com a quantidade de caixas e o **espaço total de UserMailbox e SharedMailbox** (e de outros tipos, como RoomMailbox, quando existirem), cada um com a sua participação no espaço total e o tamanho médio por caixa, um gráfico **"Espaço por tipo de caixa"** e um gráfico **"Caixas por tipo"**. O EXO também traz litigation hold e o tamanho do arquivo morto. Os tamanhos vêm do relatório de uso de caixas do Microsoft 365; o tamanho do arquivo morto lido pelo EXO é mostrado à parte.
 
 Toda tabela permite **buscar, filtrar e ordenar**; tabelas grandes mostram 100 linhas por vez.
 
@@ -393,7 +393,7 @@ O repositório publica o hash SHA256 do script e do template no arquivo `SHA256S
 | Arquivo | SHA256 esperado (maiúsculas/minúsculas não importam) |
 | --- | --- |
 | `Get-SharePointReport.ps1` | `1caf66bb8cfd3bd873bf0769a96a418179d1046ff59f731610aef2b46afa802a` |
-| `template.html` | `9b410af20b3edaadf6d0251ac97b2e5b77f7630ba490ff769f9c0350faf67e40` |
+| `template.html` | `1bd4af5c7f5196fd00ba4ef78db0af1cd7a8d18cd8d464c586dcb5270f4892ab` |
 
 ```powershell
 # 1) hash do arquivo baixado (compare com o SHA256SUMS.txt)
@@ -567,7 +567,7 @@ Permisos delegados de Microsoft Graph solicitados al iniciar sesión (el script 
 
 **OneDrive** – total asignado, usado, cuentas, archivos, cuentas por encima del 75 % de uso, Top 10 por tamaño y por archivos, gráficos de uso y tabla por cuenta.
 
-**Exchange** – buzones, espacio, elementos, buzones por encima del 75 % de la cuota, con archivo, inactivos desde hace más de 90 días, Top 10 por tamaño y elementos, gráfico por franja de cuota y tabla por buzón. Con EXO: tipo de buzón, buzones compartidos, litigation hold y tamaño del archivo.
+**Exchange** – buzones, espacio, elementos, buzones por encima del 75 % de la cuota, con archivo, inactivos desde hace más de 90 días, Top 10 por tamaño y elementos, gráfico por franja de cuota y tabla por buzón. Con la opción EXO el informe también separa el tenant por **tipo de buzón**: tarjetas con la cantidad de buzones y el **espacio total de UserMailbox y SharedMailbox** (y de otros tipos, como RoomMailbox, si existen), cada una con su participación en el espacio total y el tamaño medio por buzón, un gráfico **"Espacio por tipo de buzón"** y un gráfico **"Buzones por tipo"**. EXO también aporta litigation hold y el tamaño del archivo. Los tamaños provienen del informe de uso de buzones de Microsoft 365; el tamaño del archivo leído por EXO se muestra aparte.
 
 Cada tabla permite **buscar, filtrar y ordenar**; las tablas grandes muestran 100 filas cada vez.
 
@@ -607,7 +607,7 @@ El repositorio publica el hash SHA256 del script y de la plantilla en `SHA256SUM
 | Archivo | SHA256 esperado (mayúsculas/minúsculas no importan) |
 | --- | --- |
 | `Get-SharePointReport.ps1` | `1caf66bb8cfd3bd873bf0769a96a418179d1046ff59f731610aef2b46afa802a` |
-| `template.html` | `9b410af20b3edaadf6d0251ac97b2e5b77f7630ba490ff769f9c0350faf67e40` |
+| `template.html` | `1bd4af5c7f5196fd00ba4ef78db0af1cd7a8d18cd8d464c586dcb5270f4892ab` |
 
 ```powershell
 # 1) hash del archivo descargado (compárelo con SHA256SUMS.txt)

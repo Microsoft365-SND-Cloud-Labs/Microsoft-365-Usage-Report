@@ -50,7 +50,7 @@ O script mostra o menu. Digite o número e pressione **ENTER**.
 | Resposta | Resultado |
 | --- | --- |
 | **N** | Exchange lido só pelo Graph: uso, itens e cotas. Mais rápido, **um** login. |
-| **S** | Inclui tipo de caixa (usuário/compartilhada), tamanho do **arquivo morto** e *litigation hold*. Exige um **segundo login** e é mais lento em tenants grandes. |
+| **S** | Separa **UserMailbox** e **SharedMailbox** (quantidade e espaço de cada tipo, com gráficos), e inclui o tamanho do **arquivo morto** e *litigation hold*. Exige um **segundo login** e é mais lento em tenants grandes. |
 
 ### Instalação de módulos
 

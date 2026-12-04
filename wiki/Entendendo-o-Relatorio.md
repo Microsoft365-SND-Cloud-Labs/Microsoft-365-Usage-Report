@@ -23,7 +23,29 @@ Total alocado, usado, contas, arquivos, **contas acima de 75 % de uso**, Top 10 
 
 ### Exchange
 
-Caixas, armazenamento, itens, caixas **acima de 75 % da cota**, caixas **com arquivo morto**, **inativas há mais de 90 dias**, Top 10 por tamanho e itens, gráfico por faixa de cota e uma tabela por caixa. Com EXO: tipo de caixa, caixas compartilhadas, *litigation hold* e tamanho do arquivo.
+Caixas, armazenamento, itens, caixas **acima de 75 % da cota**, caixas **com arquivo morto**, **inativas há mais de 90 dias**, Top 10 por tamanho e itens, gráfico por faixa de cota e uma tabela por caixa. Com EXO: tipo de caixa, *litigation hold* e tamanho do arquivo morto.
+
+#### Caixas de usuário × caixas compartilhadas (com EXO)
+
+Com a opção EXO, o relatório separa o tenant por **tipo de caixa** e mostra, nos cartões do topo:
+
+| Cartão | O que mostra |
+| --- | --- |
+| **UserMailbox · caixas** | Quantidade de caixas de usuário. |
+| **UserMailbox · espaço** | **Soma do espaço** de todas as caixas de usuário, a participação no espaço total e o tamanho médio por caixa. |
+| **SharedMailbox · caixas** | Quantidade de caixas compartilhadas. |
+| **SharedMailbox · espaço** | **Soma do espaço** de todas as caixas compartilhadas, a participação no espaço total e o tamanho médio por caixa. |
+| **Outros tipos** | Aparece só se existirem outros tipos (por exemplo, `RoomMailbox`): quantidade e espaço. |
+| **Tipo não identificado** | Aparece só se alguma caixa não puder ser associada a um tipo (veja a nota abaixo). |
+
+Dois gráficos acompanham os cartões:
+
+- **Espaço por tipo de caixa**: quanto cada tipo consome do espaço total, com o valor e o percentual.
+- **Caixas por tipo**: quantidade de caixas de cada tipo, com o percentual.
+
+Isso responde, por exemplo, quanto do armazenamento do Exchange está em caixas compartilhadas e quanto está em caixas de usuário, informação útil para dimensionar a migração.
+
+> Sem a opção EXO, o relatório não consegue separar os tipos e mostra um cartão avisando para executar de novo incluindo os detalhes do Exchange Online. Com os **nomes ocultos** no tenant, o relatório pode não conseguir ligar a caixa ao tipo e parte delas aparece como *Tipo não identificado*. Os tamanhos vêm do relatório de uso de caixas do Microsoft 365.
 
 ## Regras de classificação
 
